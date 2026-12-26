@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "model_name": "random_forest",
+  "model_artifact": "models/baselines/random_forest.joblib",
+  "model_sha256": "7a4905a73d6c8e15d67c6a68c49bc123f133f77d16499bbe75d913b7a6bf3bd4",
+  "source_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "splits_sha256": "f0c41629c15144ac337db185d6039dad27d9d183f368ce4d71cfb52e16d24a00",
+  "sklearn_version": "1.10.0",
+  "features": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "target": "Machine failure",
+  "threshold": 0.27254762903565494,
+  "comparison_operator": ">=",
+  "score_type": "uncalibrated_model_score",
+  "selection": {
+    "partition": "validation",
+    "target_recall": 0.8,
+    "objective": "Minimize false positives while meeting recall target; break ties by more true positives, then higher threshold."
+  },
+  "validation_records": 2000,
+  "validation_failures": 45,
+  "selected_validation_metrics": {
+    "threshold": 0.27254762903565494,
+    "precision": 0.43373493975903615,
+    "recall": 0.8,
+    "false_positive_rate": 0.02404092071611253,
+    "true_positives": 36,
+    "false_positives": 47,
+    "false_negatives": 9,
+    "true_negatives": 1908,
+    "alerts": 83
+  },
+  "default_threshold_metrics": {
+    "threshold": 0.5,
+    "precision": 0.6896551724137931,
+    "recall": 0.4444444444444444,
+    "false_positive_rate": 0.004603580562659846,
+    "true_positives": 20,
+    "false_positives": 9,
+    "false_negatives": 25,
+    "true_negatives": 1946,
+    "alerts": 29
+  },
+  "notes": [
+    "The recall target is a demonstration policy.",
+    "Validation-selected performance is optimistic.",
+    "The recall target is not guaranteed on unseen data.",
+    "Scores are not established real-world failure probabilities.",
+    "Sigmoid calibration was not retained after validation review.",
+    "The test partition was not evaluated."
+  ]
+}

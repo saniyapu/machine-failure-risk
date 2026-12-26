@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "partition": "test",
+  "policy_sha256": "08623a29f87a5d94a3cf99234a2f095bfb9ecb62f3e8be875e8bfec2a4e4ce62",
+  "source_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "splits_sha256": "f0c41629c15144ac337db185d6039dad27d9d183f368ce4d71cfb52e16d24a00",
+  "model_sha256": "7a4905a73d6c8e15d67c6a68c49bc123f133f77d16499bbe75d913b7a6bf3bd4",
+  "predictions_sha256": "c54b17471a920b75679df9aa3052ba9a7b5885e029a7af7177a30f7d9f9c3ea5",
+  "sklearn_version": "1.10.0",
+  "records": 2000,
+  "failures": 39,
+  "failure_rate": 0.0195,
+  "threshold": 0.27254762903565494,
+  "average_precision": 0.6934468822363438,
+  "roc_auc": 0.9545234639574263,
+  "brier_score": 0.01183602037616775,
+  "frozen_policy_metrics": {
+    "threshold": 0.27254762903565494,
+    "precision": 0.3888888888888889,
+    "recall": 0.717948717948718,
+    "f1": 0.5045045045045045,
+    "false_positive_rate": 0.022437531871494134,
+    "true_positives": 28,
+    "false_positives": 44,
+    "false_negatives": 11,
+    "true_negatives": 1917,
+    "alerts": 72
+  },
+  "default_threshold_reference": {
+    "threshold": 0.5,
+    "precision": 0.8518518518518519,
+    "recall": 0.5897435897435898,
+    "f1": 0.6969696969696971,
+    "false_positive_rate": 0.002039775624681285,
+    "true_positives": 23,
+    "false_positives": 4,
+    "false_negatives": 16,
+    "true_negatives": 1957,
+    "alerts": 27
+  },
+  "notes": [
+    "The model and alert threshold were fixed before evaluation.",
+    "The default 0.5 threshold is a reference, not a tuning candidate.",
+    "The validation recall target is not guaranteed on test data.",
+    "Results concern synthetic records, not deployed machinery.",
+    "Scores are uncalibrated model outputs.",
+    "The original target labels were preserved."
+  ]
+}

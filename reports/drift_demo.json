@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "source_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "reference_partition": "train",
+  "demonstration_only": true,
+  "drift_threshold": 0.1,
+  "comparisons": {
+    "resampled_training_baseline": {
+      "reference_records": 6000,
+      "current_records": 1000,
+      "any_feature_flagged": false,
+      "features": {
+        "Type": {
+          "method": "total_variation_distance",
+          "distance": 0.007166666666666634,
+          "threshold": 0.1,
+          "flagged": false
+        },
+        "Air temperature [K]": {
+          "method": "empirical_cdf_max_distance",
+          "distance": 0.037166666666666626,
+          "threshold": 0.1,
+          "flagged": false
+        },
+        "Process temperature [K]": {
+          "method": "empirical_cdf_max_distance",
+          "distance": 0.024333333333333318,
+          "threshold": 0.1,
+          "flagged": false
+        },
+        "Rotational speed [rpm]": {
+          "method": "empirical_cdf_max_distance",
+          "distance": 0.02616666666666667,
+          "threshold": 0.1,
+          "flagged": false
+        },
+        "Torque [Nm]": {
+          "method": "empirical_cdf_max_distance",
+          "distance": 0.022333333333333427,
+          "threshold": 0.1,
+          "flagged": false
+        },
+        "Tool wear [min]": {
+          "method": "empirical_cdf_max_distance",
+          "distance": 0.0546666666666667,
+          "threshold": 0.1,
+          "flagged": false
+        }
+      }
+    },
+    "simulated_measurement_shift": {
+      "reference_records": 6000,
+      "current_records": 1000,
+      "any_feature_flagged": true,
+      "features": {
+        "Type": {
+          "method": "total_variation_distance",
+          "distance": 0.007166666666666634,
+          "threshold": 0.1,
+          "flagged": false
+        },
+        "Air temperature [K]": {
+          "method": "empirical_cdf_max_distance",
+          "distance": 0.7011666666666666,
+          "threshold": 0.1,
+          "flagged": true
+        },
+        "Process temperature [K]": {
+          "method": "empirical_cdf_max_distance",
+          "distance": 0.024333333333333318,
+          "threshold": 0.1,
+          "flagged": false
+        },
+        "Rotational speed [rpm]": {
+          "method": "empirical_cdf_max_distance",
+          "distance": 0.02616666666666667,
+          "threshold": 0.1,
+          "flagged": false
+        },
+        "Torque [Nm]": {
+          "method": "empirical_cdf_max_distance",
+          "distance": 0.4253333333333334,
+          "threshold": 0.1,
+          "flagged": true
+        },
+        "Tool wear [min]": {
+          "method": "empirical_cdf_max_distance",
+          "distance": 0.0546666666666667,
+          "threshold": 0.1,
+          "flagged": false
+        }
+      }
+    }
+  },
+  "notes": [
+    "Only training records are used in this demonstration.",
+    "The baseline is resampled training data, not independent data.",
+    "The shifted batch contains deliberately modified measurements.",
+    "The 0.10 threshold is illustrative, not operationally validated.",
+    "Feature drift does not establish a decline in model accuracy.",
+    "Validation and test partitions are not used or modified."
+  ]
+}

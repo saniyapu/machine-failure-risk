@@ -1,0 +1,37 @@
+{
+  "source_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "strategy": "contiguous_udi_60_20_20",
+  "partitions": {
+    "train": {
+      "records": 6000,
+      "non_failures": 5745,
+      "failures": 255,
+      "failure_rate": 0.0425,
+      "first_udi": 1,
+      "last_udi": 6000
+    },
+    "validation": {
+      "records": 2000,
+      "non_failures": 1955,
+      "failures": 45,
+      "failure_rate": 0.0225,
+      "first_udi": 6001,
+      "last_udi": 8000
+    },
+    "test": {
+      "records": 2000,
+      "non_failures": 1961,
+      "failures": 39,
+      "failure_rate": 0.0195,
+      "first_udi": 8001,
+      "last_udi": 10000
+    }
+  },
+  "record_overlap": 0,
+  "cross_partition_identical_inputs": 0,
+  "limitations": [
+    "UDI is a synthetic record identifier, not a timestamp.",
+    "This does not establish separation between real machines.",
+    "Original target labels, including inconsistencies, are retained."
+  ]
+}

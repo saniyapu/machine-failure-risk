@@ -1,0 +1,76 @@
+{
+  "source_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "splits_sha256": "f0c41629c15144ac337db185d6039dad27d9d183f368ce4d71cfb52e16d24a00",
+  "sklearn_version": "1.10.0",
+  "training_records": 6000,
+  "validation_records": 2000,
+  "validation_failures": 45,
+  "validation_failure_rate": 0.0225,
+  "features": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "primary_comparison_metric": "average_precision",
+  "models": {
+    "dummy": {
+      "metrics": {
+        "average_precision": 0.0225,
+        "roc_auc": 0.5,
+        "brier_score": 0.022393750000000004,
+        "threshold": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "true_negatives": 1955,
+        "false_positives": 0,
+        "false_negatives": 45,
+        "true_positives": 0
+      },
+      "artifact": "models/baselines/dummy.joblib",
+      "artifact_sha256": "8ac2b19e223c86965603c39f5fc70f8e5c8bbaec6ade2650c9944adf64a4836b"
+    },
+    "logistic_regression": {
+      "metrics": {
+        "average_precision": 0.3690340969770199,
+        "roc_auc": 0.8938562091503267,
+        "brier_score": 0.07542047742322983,
+        "threshold": 0.5,
+        "precision": 0.14351851851851852,
+        "recall": 0.6888888888888889,
+        "true_negatives": 1770,
+        "false_positives": 185,
+        "false_negatives": 14,
+        "true_positives": 31
+      },
+      "artifact": "models/baselines/logistic_regression.joblib",
+      "artifact_sha256": "3cee562e273ea2d70d61844bebaa310489c7a1007c16534600b80c2515463d79"
+    },
+    "random_forest": {
+      "metrics": {
+        "average_precision": 0.6074923699543415,
+        "roc_auc": 0.9600397840295538,
+        "brier_score": 0.014947796765966132,
+        "threshold": 0.5,
+        "precision": 0.6896551724137931,
+        "recall": 0.4444444444444444,
+        "true_negatives": 1946,
+        "false_positives": 9,
+        "false_negatives": 25,
+        "true_positives": 20
+      },
+      "artifact": "models/baselines/random_forest.joblib",
+      "artifact_sha256": "7a4905a73d6c8e15d67c6a68c49bc123f133f77d16499bbe75d913b7a6bf3bd4"
+    }
+  },
+  "notes": [
+    "Preprocessing is fitted on training records only.",
+    "All classification metrics use threshold 0.5.",
+    "Threshold selection and calibration are not completed.",
+    "Average precision summarizes the precision-recall curve.",
+    "Lower Brier scores indicate better probability accuracy.",
+    "The reserved test partition was not evaluated."
+  ]
+}
