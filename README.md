@@ -1,5 +1,7 @@
 # Machine Failure Risk
 
+[Live demo](https://saniya-machine-failure-risk.streamlit.app)
+
 Machine failure classification using the public, synthetic AI4I 2020
 Predictive Maintenance dataset. Includes a reproducible training pipeline,
 a frozen alert policy, a FastAPI service, a Streamlit interface, prediction
